@@ -1,0 +1,2 @@
+/* Enter in het MVP-wachtwoordveld activeert dezelfde Aanmelden-knop. */
+(()=>{'use strict';function init(){const password=document.getElementById('mvpPassword');const login=document.getElementById('mvpLogin');if(!password||!login)return;password.addEventListener('keydown',event=>{if(event.key!=='Enter'||event.isComposing||event.repeat)return;event.preventDefault();if(!login.disabled)login.click();});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
