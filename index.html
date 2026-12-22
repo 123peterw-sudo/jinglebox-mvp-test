@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
-<html lang="nl"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#0f172a" name="theme-color"/><link href="manifest.json?v=20261222-1430" rel="manifest"/><title>JINGLEBOX SPORT (HANDBAL)</title>
-<link href="styles.css?v=20261222-1430" rel="stylesheet"/><style>#overlayName{font-size:clamp(32px,8.5vw,78px);line-height:1.1;margin:10px 0 4px;overflow-wrap:anywhere}#overlayPhonetic{font-size:clamp(28px,7.5vw,64px);font-weight:800;line-height:1.15;color:#fef08a;margin:4px 0 14px;max-width:94vw;overflow-wrap:anywhere}#overlayPhonetic[hidden]{display:none!important}</style><style>nav{display:flex!important;flex-wrap:wrap!important;gap:5px!important;overflow:visible!important}nav button{flex:0 1 auto!important;min-width:0!important;padding:8px 10px!important;font-size:clamp(12px,3.4vw,16px)!important}#input .cols{gap:12px}#input .row{flex-wrap:wrap}</style><style>
+<html lang="nl"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#0f172a" name="theme-color"/><link href="manifest.json?v=20261222-1548" rel="manifest"/><title>JINGLEBOX SPORT (HANDBAL)</title>
+<link href="styles.css?v=20261222-1548" rel="stylesheet"/><style>#overlayName{font-size:clamp(32px,8.5vw,78px);line-height:1.1;margin:10px 0 4px;overflow-wrap:anywhere}#overlayPhonetic{font-size:clamp(28px,7.5vw,64px);font-weight:800;line-height:1.15;color:#fef08a;margin:4px 0 14px;max-width:94vw;overflow-wrap:anywhere}#overlayPhonetic[hidden]{display:none!important}</style><style>nav{display:flex!important;flex-wrap:wrap!important;gap:5px!important;overflow:visible!important}nav button{flex:0 1 auto!important;min-width:0!important;padding:8px 10px!important;font-size:clamp(12px,3.4vw,16px)!important}#input .cols{gap:12px}#input .row{flex-wrap:wrap}</style><style>
 /* Tabbladen strikt gescheiden, ook wanneer styles.css .panel overschrijft */
 section.panel[hidden], #input[hidden], #match[hidden] { display:none !important; }
 </style><style>
@@ -70,8 +70,15 @@ section.panel[hidden], #input[hidden], #match[hidden] { display:none !important;
 </style><style>
 /* Alleen rugnummers van de uitploeg in lichtblauw. */
 #match #awayPlayers button b,#match #awayPlayers button .rugnummer-groot{color:#7dd3fc !important;}
-</style></head><body>
-<header><h1>JINGLEBOX SPORT (HANDBAL)</h1><div class="header-controls"><button aria-label="Vernieuwen" id="refresh" title="Vernieuwen">↻</button><small id="versionStamp"><span>22/12/26</span><span>14:30</span></small><button id="settingsToggle">⚙ Instellingen</button><button class="green" id="wake">Scherm</button></div></header>
+</style><meta name="jinglebox-version" content="6C-20261222-1548"><style>
+html:not(.jb-verified) body > :not(#jbGate) {visibility:hidden!important;pointer-events:none!important}
+#jbGate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;background:#101c35;color:white;font:18px system-ui;padding:20px}
+html.jb-verified #jbGate{display:none!important}
+#jbGate .card{width:min(100%,440px);padding:25px;border:2px solid #eab948;border-radius:16px;background:#1b3156}
+#jbGate label{display:block;margin:12px 0}#jbGate input{display:block;width:100%;box-sizing:border-box;padding:12px;font:inherit}
+#jbGate button{padding:12px 20px;font:inherit;background:#eab948;color:#07142d;border:0;border-radius:8px}
+</style></head><body><div id="jbGate" role="dialog" aria-modal="true" aria-label="JingleBox aanmelden"><div class="card"><h2>JINGLEBOX SPORT · AANMELDEN</h2><p>Alleen bevoegde wedstrijdbeheerders.</p><form id="jbGateForm"><label>E-mailadres<input id="jbGateEmail" type="email" autocomplete="username" required></label><label>Wachtwoord<input id="jbGatePassword" type="password" autocomplete="current-password" required></label><button type="submit">AANMELDEN</button></form><p id="jbGateStatus" role="status" aria-live="polite">Sessie controleren...</p></div></div>
+<header><h1>JINGLEBOX SPORT (HANDBAL)</h1><div class="header-controls"><button aria-label="Vernieuwen" id="refresh" title="Vernieuwen">↻</button><small id="versionStamp"><span>22/12/26</span><span>15:48</span></small><button id="settingsToggle">⚙ Instellingen</button><button class="green" id="wake">Scherm</button></div></header>
 <div class="panel score"><button class="warn" id="fade">Fade-out</button><div><small id="homeLabel">Achilles</small><strong id="homeScore">0</strong></div><span>:</span><div><small id="awayLabel">Tegenstander</small><strong id="awayScore">0</strong></div><button class="danger" id="stop">STOP</button></div>
 <section class="panel" hidden="" id="settings"><h2>Instellingen</h2><div class="row"><label>Thuisploeg <input id="homeName" type="text"/></label><label>Uitploeg <input id="awayName" type="text"/></label></div><div class="row"><label>Fade-out (seconden) <input id="fadeSeconds" max="10" min="0" step="0.5" type="range" value="1"/><output id="fadeValue">1</output></label><label>Mastervolume (alle jingles) <input id="volume" max="100" min="0" type="range" value="100"/><output id="volumeValue">100%</output></label></div><p class="note">Jingles en spelers kun je hieronder toevoegen. Scores en spelers worden lokaal op dit toestel bewaard. Muziek wordt lokaal op dit toestel opgeslagen met IndexedDB. Wis geen websitegegevens als je de muziek wilt behouden.</p><button class="danger" id="reset">Nieuwe wedstrijd (scores en gespeelde muziek resetten)</button></section>
 <nav><button class="active" data-tab="jingles">Jingles</button><button data-tab="pause">Pauze</button><button data-tab="stico">Animatie</button><button data-tab="loops">Loops</button><button data-tab="match">MATCH</button><button data-tab="input">Input</button><button data-tab="overview">Overzicht</button><button data-tab="mvp">MVP CHALLENGE</button></nav>
@@ -93,19 +100,19 @@ section.panel[hidden], #input[hidden], #match[hidden] { display:none !important;
 <div id="mvpPlayers" class="grid"></div><div id="mvpOutput" aria-live="polite"></div>
 <p class="note">Online stemlink per wedstrijd. Iedere browser kan één stem uitbrengen; dit is geen identiteitscontrole of fraudevrije prijzentrekking.</p></section>
 <div aria-label="Doelpunt" aria-modal="true" class="overlay" hidden="" id="overlay" role="dialog"><div id="overlayTeam"></div><b id="overlayNumber"></b><h2 id="overlayName"></h2><div aria-label="Fonetisch" hidden="" id="overlayPhonetic"></div><p id="overlayTotal"></p><button id="closeOverlay">Sluiten</button></div>
-<script defer="" src="core.js?v=20261222-1430"></script>
-<script defer="" src="spelers.js?v=20261222-1430"></script>
-<script defer="" src="wedstrijdoverzicht.js?v=20261222-1430"></script>
-<script defer="" src="instellingen.js?v=20261222-1430"></script>
-<script defer="" src="jingles.js?v=20261222-1430"></script>
-<script defer="" src="pauze.js?v=20261222-1430"></script>
-<script defer="" src="stico-girls.js?v=20261222-1430"></script>
-<script defer="" src="opslag.js?v=20261222-1430"></script>
-<script defer="" src="loops.js?v=20261222-1430"></script>
-<script defer="" src="ceremonie.js?v=20261222-1430"></script>
-<script defer="" src="start.js?v=20261222-1430"></script><script defer="" src="csv-import.js?v=20261222-1430"></script><script defer="" src="top3.js?v=20261222-1430"></script><script defer="" src="fonetisch.js?v=20261222-1430"></script><script defer="" src="ceremonie-reset.js?v=20261222-1430"></script><script defer="" src="officials.js?v=20261222-1430"></script><script defer="" src="fairplay.js?v=20261222-1430"></script><script defer="True" src="minpunt.js?v=20261222-1430"></script><script defer="True" src="input-nav.js?v=20261222-1430"></script><script defer="True" src="input-spelerscontrole.js?v=20261222-1430"></script><script defer="True" src="club-bezoekers.js?v=20261222-1430"></script><script defer="" src="club-thuis.js?v=20261222-1430"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="mvp-config.js"></script><script defer src="mvp-online.js"></script><script defer src="mvp-resultaten-plus.js?v=20261222-1430"></script>
+<script defer="" src="core.js?v=20261222-1548"></script>
+<script defer="" src="spelers.js?v=20261222-1548"></script>
+<script defer="" src="wedstrijdoverzicht.js?v=20261222-1548"></script>
+<script defer="" src="instellingen.js?v=20261222-1548"></script>
+<script defer="" src="jingles.js?v=20261222-1548"></script>
+<script defer="" src="pauze.js?v=20261222-1548"></script>
+<script defer="" src="stico-girls.js?v=20261222-1548"></script>
+<script defer="" src="opslag.js?v=20261222-1548"></script>
+<script defer="" src="loops.js?v=20261222-1548"></script>
+<script defer="" src="ceremonie.js?v=20261222-1548"></script>
+<script defer="" src="start.js?v=20261222-1548"></script><script defer="" src="csv-import.js?v=20261222-1548"></script><script defer="" src="top3.js?v=20261222-1548"></script><script defer="" src="fonetisch.js?v=20261222-1548"></script><script defer="" src="ceremonie-reset.js?v=20261222-1548"></script><script defer="" src="officials.js?v=20261222-1548"></script><script defer="" src="fairplay.js?v=20261222-1548"></script><script defer="True" src="minpunt.js?v=20261222-1548"></script><script defer="True" src="input-nav.js?v=20261222-1548"></script><script defer="True" src="input-spelerscontrole.js?v=20261222-1548"></script><script defer="True" src="club-bezoekers.js?v=20261222-1548"></script><script defer="" src="club-thuis.js?v=20261222-1548"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="mvp-config.js"></script><script defer src="mvp-online.js"></script><script defer src="mvp-resultaten-plus.js?v=20261222-1548"></script>
 <script defer src="supporters-phase2.js?v=20261222-1334"></script>
 <script defer src="supporters-phase3.js?v=20261222-1345"></script>
 <script defer src="supporters-phase4.js?v=20261222-1354"></script>
-<script defer src="mvp-enter-login.js?v=20261222-1430"></script>
-<script defer src="multiwedstrijd.js?v=20261222-1430"></script></body></html>
+<script defer src="mvp-enter-login.js?v=20261222-1548"></script>
+<script defer src="multiwedstrijd.js?v=20261222-1548"></script><script defer src="jb-login-fixed.js?v=6C-20261222-1548"></script></body></html>
