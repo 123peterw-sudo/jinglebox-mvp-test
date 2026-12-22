@@ -1,4 +1,58 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JingleBox MVP Stemmen</title><style>body{font:18px system-ui;background:#101b35;color:white;max-width:520px;margin:25px auto;padding:16px}select,button{width:100%;padding:15px;font:inherit;margin:10px 0;border-radius:10px}button{background:#f7b733;font-weight:700}small{color:#cbd5e1}</style><h1>🏆 STEM OP DE MVP!</h1><h2 id="match"></h2><p id="status">Wedstrijd laden...</p><label>Wie is jouw MVP?<select id="players"></select></label><button id="vote" disabled>STEM OP MVP</button><small>Een stem per browser per wedstrijd. Dit is een proef zonder identiteitscontrole.</small>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="mvp-config.js"></script><script>
-(async()=>{const c=window.JINGLEBOX_MVP_CONFIG,el=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('id');if(!c.supabaseUrl||!c.publishableKey||!id){el('status').textContent='Stemming niet ingesteld';return}const db=supabase.createClient(c.supabaseUrl,c.publishableKey);const {data:m,error}=await db.from('mvp_matches').select('home,away,players,open').eq('id',id).single();if(error||!m){el('status').textContent='Wedstrijd niet gevonden';return}el('match').textContent=m.home+' - '+m.away;el('status').textContent=m.open?'Kies een speler':'Stemming gesloten';for(const p of m.players){let o=document.createElement('option');o.value=p.id;o.textContent=(p.side==='home'?m.home:m.away)+' #'+p.number+' '+p.name;el('players').append(o)}el('vote').disabled=!m.open;el('vote').onclick=async()=>{try{let key='jinglebox-mvp-token-'+id,token=localStorage.getItem(key);if(!token){token=crypto.randomUUID();localStorage.setItem(key,token)}const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+'|'+token));const hash=Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,'0')).join('');const {error}=await db.rpc('mvp_cast_vote',{p_id:id,p_token:hash,p_player:el('players').value});if(error)throw error;el('status').textContent='Bedankt! Stem geregistreerd.';el('vote').disabled=true}catch(e){el('status').textContent=e.message}}})();
-</script></html>
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JingleBox Sport - MVP stemmen</title>
+<style>
+body{font:18px system-ui;background:#101b35;color:white;max-width:520px;margin:25px auto;padding:16px}
+select,button{width:100%;padding:15px;font:inherit;margin:10px 0;border-radius:10px}
+button{background:#f7b733;font-weight:700}
+button:disabled{opacity:.55}
+small{color:#cbd5e1}
+</style>
+</head>
+<body>
+<h1>🏆 STEM OP DE MVP!</h1>
+<h2 id="match"></h2>
+<p id="status" aria-live="polite">Wedstrijd laden...</p>
+<label>Wie is jouw MVP?<select id="players"></select></label>
+<button id="vote" type="button" disabled>STEM OP MVP</button>
+<small>Een stem per browser per wedstrijd. Dit is een proef zonder identiteitscontrole.</small>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="mvp-config.js"></script>
+<script>
+(async()=>{
+ const c=window.JINGLEBOX_MVP_CONFIG;
+ const el=id=>document.getElementById(id);
+ const id=new URLSearchParams(location.search).get('id');
+ if(!c?.supabaseUrl||!c?.publishableKey||!id||!window.supabase){el('status').textContent='Stemming niet ingesteld';return;}
+ const db=supabase.createClient(c.supabaseUrl,c.publishableKey);
+ const {data:m,error}=await db.from('mvp_matches').select('home,away,players,open').eq('id',id).single();
+ if(error||!m){el('status').textContent='Wedstrijd niet gevonden';return;}
+ el('match').textContent=m.home+' - '+m.away;
+ el('status').textContent=m.open?'Kies een speler':'Stemming gesloten';
+ for(const p of m.players){
+  const o=document.createElement('option');o.value=p.id;
+  o.textContent=(p.side==='home'?m.home:m.away)+' #'+p.number+' '+p.name;
+  el('players').append(o);
+ }
+ el('vote').disabled=!m.open;
+ el('vote').onclick=async()=>{
+  try{
+   const key='jinglebox-mvp-token-'+id;
+   let token=localStorage.getItem(key);
+   if(!token){token=crypto.randomUUID();localStorage.setItem(key,token);}
+   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+'|'+token));
+   const hash=Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,'0')).join('');
+   const {error}=await db.rpc('mvp_cast_vote',{p_id:id,p_token:hash,p_player:el('players').value});
+   if(error)throw error;
+   el('status').textContent='Bedankt! Stem geregistreerd.';
+   el('vote').disabled=true;
+  }catch(e){el('status').textContent=e.message;}
+ };
+})();
+</script>
+<script defer src="supporters-phase1.js?v=20261222-1322"></script>
+</body>
+</html>
